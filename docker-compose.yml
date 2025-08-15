@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  music:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "7777:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
+    working_dir: /app
+    command: npm run dev
